@@ -63,6 +63,9 @@ bdi{white-space:nowrap}
 .tt{display:inline-flex;align-items:center;gap:9px;min-height:46px;margin-top:10px;padding:6px 18px;border-radius:12px;background:var(--ink);color:#fff;font:700 18px/1.2 var(--head);text-decoration:none;transition:background-color .16s}
 .tt:hover{background:#33268a}
 .tt svg{width:20px;height:20px;flex:none}
+.sign .tt{display:flex;justify-content:center}
+.tt.work{background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.tt.work:hover{background:var(--sky)}
 
 /* البيت */
 .house{margin-top:30px;position:relative}
@@ -93,6 +96,8 @@ bdi{white-space:nowrap}
 .foot .by{font:700 21px/1.4 var(--head);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .foot .tt{background:var(--sky);color:var(--ink);margin:0}
 .foot .tt:hover{background:#fff}
+.foot .tt.work{background:none;color:#fff;border-color:#fff}
+.foot .tt.work:hover{background:#fff;color:var(--ink)}
 .foot .link{color:#fff;justify-self:start}
 
 /* الكويز */
@@ -212,7 +217,7 @@ const LEC = [null,
   { name: 'الأرضيات والحوائط والأسقف' }, { name: 'النوافذ والأبواب والسلالم' }, { name: 'دراسة الأثاث' },
   { name: 'الأنماط: من الكلاسيكي إلى البوهيمي' }, { name: 'الأنماط: من النيو كلاسيك إلى الأفريقي' }, { name: 'المفروشات ومكملات الزينة', pg: 1 },
   { name: 'الديكور والخامات', pg: 1 }, { name: 'القواعد العملية للديكور', src: 1 }, { name: 'الاتجاهات الحديثة', src: 1 }];
-const LETTERS = ['أ', 'ب', 'ج', 'د'], TT = 'https://www.tiktok.com/@omkg229';
+const LETTERS = ['أ', 'ب', 'ج', 'د'], TT = 'https://www.tiktok.com/@omkg229', WORK = 'https://omkg2599.github.io/';
 const BY = {}; const OF = {};
 for (const x of DATA) { BY[x.id] = x; (OF[x.l] ??= []).push(x); }
 const NL = Object.keys(OF).map(Number);
@@ -233,6 +238,7 @@ const CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const TTI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.5v13.6a2.9 2.9 0 1 1-2-2.8V9.3a6.4 6.4 0 1 0 5.5 6.3V8.7a7.9 7.9 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6Z"/></svg>';
 const BY_LINE = 'مساعدة من أخوكم <span>عمر القرشي</span>';
 const ttLink = `<a class="tt" href="${TT}" target="_blank" rel="noopener">${TTI}<bdi dir="ltr">@omkg229</bdi></a>`;
+const workLink = `<a class="tt work" href="${WORK}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.3"/></svg>أعمالي للاطلاع</a>`;
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('idq-' + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('idq-' + k, JSON.stringify(v)); } catch { } },
@@ -329,7 +335,7 @@ function show(html, name) {
   screen = name; app.innerHTML = html; scrollTo(0, 0);
   try { sessionStorage.setItem('idq-on', name === 'quiz' ? '1' : ''); } catch { }
 }
-const mini = `<footer class="mini"><div class="quiz"><span>${BY_LINE}</span><a href="${TT}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@omkg229</bdi></a></div></footer>`;
+const mini = `<footer class="mini"><div class="quiz"><span>${BY_LINE}</span><a href="${TT}" target="_blank" rel="noopener">تيك توك <bdi dir="ltr">@omkg229</bdi></a><a href="${WORK}" target="_blank" rel="noopener">أعمالي للاطلاع</a></div></footer>`;
 
 /* ───── الرئيسية ───── */
 function home() {
@@ -341,9 +347,9 @@ function home() {
 <p class="how">${DATA.length} سؤالًا في مقرر «مدخل إلى التصميم الداخلي». مع كل إجابة شرح: ليش صح وليش غلط. وكل غرفة في البيت محاضرة، تتلوّن مع الإجابات الصحيحة.</p>
 <div class="cta">${left ? `<button class="btn main" data-do="resume">إكمال ${esc(left.title)} (${Object.keys(left.ans).length} من ${left.ids.length})</button>` : ''}<button class="btn ${left ? 'soft' : 'main'}" data-do="start" data-k="all">بدء كل الأسئلة (${DATA.length})</button><button class="btn soft" data-do="start" data-k="quick">20 سؤالًا عشوائيًا</button>${bad ? `<button class="btn soft" data-do="start" data-k="bad">إعادة أخطائي (${bad})</button>` : ''}<button class="btn soft" data-do="review">مراجعة بالأجوبة</button></div>
 <label class="switch"><input type="checkbox" id="mix" ${shuffle ? 'checked' : ''}>خلط ترتيب الأسئلة</label>
-</div><div class="sign"><div><p>${BY_LINE}</p>${ttLink}</div></div></header>
+</div><div class="sign"><div><p>${BY_LINE}</p>${ttLink}${workLink}</div></div></header>
 <main class="wrap"><div class="house">${ROOF}<div class="floors">${NL.map(l => { const g = got(l); return `<button class="room ${col(l)}" data-do="start" data-k="${l}">${scene(l, g.lit)}<span class="lab"><small>المحاضرة ${l}</small><b>${fmt(LEC[l].name)}</b><i>${g.c === g.n ? 'اكتملت الغرفة' : (g.c ? `${g.c} صحيحة من ${g.n}` : nQ(g.n)) + (LEC[l].src ? '، من الملخص' : '')}</i></span></button>`; }).join('')}</div></div></main>
-<footer class="foot"><div class="wrap"><div class="by"><span>${BY_LINE}</span>${ttLink}</div>
+<footer class="foot"><div class="wrap"><div class="by"><span>${BY_LINE}</span>${ttLink}${workLink}</div>
 <p>هذي أسئلة تدريب محتملة، وليست أسئلة الاختبار نفسها. الموقع مساعدة للمذاكرة، وغير تابع للجامعة رسميًا.</p>
 <p>الأسئلة من ملفات المحاضرات 1 إلى 10، ومكتوب عند كل سؤال رقم الشريحة أو الصفحة. أسئلة المحاضرتين 11 و12 وبعض أسئلة المحاضرة 1 من ملخص المقرر.</p>${sum || bad ? '<button class="link" data-do="reset">مسح التقدم والبدء من جديد</button>' : ''}</div></footer></div>`, 'home');
   if (!store.seen) { store.seen = 1; app.querySelectorAll('.room .scene').forEach((el, i) => anim(el, [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0)' }], { duration: 420, delay: 60 + i * 45, fill: 'backwards' })); }
